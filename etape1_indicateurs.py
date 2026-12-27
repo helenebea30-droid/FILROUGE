@@ -58,7 +58,16 @@ def nettoyer_region(region):
     if r == "":
         r = "inconnue"
     return r
-def nettoyer_region(region):
-    r = region.strip().lower()
-    ...
-    return r
+def compter_volume(abonnes):
+    """Compte les lignes, les abonnes distincts et les doublons."""
+    lignes = len(abonnes)
+    identifiants = set()
+    for a in abonnes:
+        identifiants.add(a["id_abonne"])
+    distincts = len(identifiants)
+    doublons = lignes - distincts
+    return lignes, distincts, doublons
+lignes, distincts, doublons = compter_volume(abonnes)
+print("Nombre de lignes :", lignes)
+print("Abonnes distincts :", distincts)
+print("Lignes en double :", doublons)
